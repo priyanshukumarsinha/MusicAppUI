@@ -1,48 +1,34 @@
-import React from "react";
+import Link from "next/link";
+import { courses } from "@/lib/courses";
 
 const Footer = () => {
   return (
-    <footer className="bg-black text-gray-400 py-12">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 px-4 sm:px-6 lg:px-8">
+    <footer className="bg-black text-gray-400 py-12 border-t border-white/[0.1]">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8 px-6 lg:px-8">
         <div>
-            <h2 className="text-xl font-bold mb-4">Company</h2>
-            <ul>
-                <li>About</li>
-                <li>Blog</li>
-                <li>Careers</li>
-                <li>Contact</li>
-            </ul>
+          <h2 className="text-lg font-bold mb-4 text-white">Courses</h2>
+          <ul className="space-y-2">
+            {courses.map(({ slug, title }) => (
+              <li key={slug}><Link href={`/courses/${slug}`} className="hover:text-white">{title}</Link></li>
+            ))}
+          </ul>
         </div>
         <div>
-            <h2 className="text-xl font-bold mb-4">Support</h2>
-            <ul>
-                <li>Help Center</li>
-                <li>Terms of Service</li>
-                <li>Legal</li>
-            </ul>
+          <h2 className="text-lg font-bold mb-4 text-white">Pages</h2>
+          <ul className="space-y-2">
+            <li><Link href="/" className="hover:text-white">Home</Link></li>
+            <li><Link href="/courses" className="hover:text-white">All courses</Link></li>
+            <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
+          </ul>
         </div>
         <div>
-            <h2 className="text-xl font-bold mb-4">Social</h2>
-            <ul>
-                <li>Facebook</li>
-                <li>Twitter</li>
-                <li>Instagram</li>
-            </ul>
+          <h2 className="text-lg font-bold mb-4 text-white">About this site</h2>
+          <p>
+            A design project by{" "}
+            <a href="https://github.com/priyanshukumarsinha" className="underline hover:text-white">Priyanshu Kumar Sinha</a>.
+            The school, people, reviews and prices are made up. Photos are from Unsplash.
+          </p>
         </div>
-        <div>
-            <h2 className="text-xl font-bold mb-4">Newsletter</h2>
-            <p>Stay up to date with our latest news and products.</p>
-            <div className="mt-4">
-                <input type="text" placeholder="Enter your email" className="bg-gray-800 text-white px-4 py-2 w-full" />
-                <button className="bg-blue-600 text-white px-4 py-2 mt-2 w-full">Subscribe</button>
-            </div>
-        </div>
-
-        <p 
-        className="text-center text-sm mt-8 col-span-full"
-        >
-            &copy; 2024 Company. All rights reserved.
-        </p>
       </div>
     </footer>
   );

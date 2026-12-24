@@ -5,8 +5,11 @@ The front end of a music school website. This is a design project, so there are 
 ## Pages
 
 - **Home:** featured courses, webinars, instructors and reviews
-- **Courses:** six sample courses from `src/data/music_courses.json`
-- **Contact:** a sample form that does not send messages
+- **Courses:** search and filter six sample courses from `src/data/music_courses.json`
+- **Course page:** level, length, teacher and a plan for each week
+- **Contact:** a sample form that checks what you type, but does not send it
+
+The school, people, reviews and prices are made up. Photos are from Unsplash.
 
 ## Built with
 
@@ -21,8 +24,6 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-## Next
+Run `npm test` for the tests and `npm run lint` for the code check.
 
-- A page for each course
-- Search and filters
-- A contact form that checks its input
+To add a course, add it to `src/data/music_courses.json`. Its page, the menu, the footer and the search pick it up by themselves.
