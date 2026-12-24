@@ -1,14 +1,15 @@
 'use client';
 import React, { useState } from "react";
-import { HoveredLink, Menu, MenuItem, ProductItem } from "./ui/nav-menu";
+import { HoveredLink, Menu, MenuItem } from "./ui/nav-menu";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { courses } from "@/lib/courses";
 
 const Navbar = ({ className }: { className?: string }) => {
     const [active, setActive] = useState<string | null>(null);
   return (
     <div 
-    className={cn("fixed top-10 inset-x-0 max-w-2xl mx-auto z-50", className)}
+    className={cn("fixed top-10 inset-x-0 max-w-2xl mx-auto z-50 px-4", className)}
     >
         <Menu setActive={setActive}>
             <Link href={"/"}>
@@ -19,10 +20,9 @@ const Navbar = ({ className }: { className?: string }) => {
                 <MenuItem setActive={setActive} active={active} item="Our Courses">
                     <div className="flex flex-col space-y-4">
                         <HoveredLink href="/courses">All Courses</HoveredLink>
-                        <HoveredLink href="/courses/programming">Basic Music Theory</HoveredLink>
-                        <HoveredLink href="/courses/design">Advanced Composition</HoveredLink>
-                        <HoveredLink href="/courses/marketing">Song Writing</HoveredLink>
-                        <HoveredLink href="/courses/marketing">Music Production</HoveredLink>
+                        {courses.map(({ slug, title }) => (
+                            <HoveredLink key={slug} href={`/courses/${slug}`}>{title}</HoveredLink>
+                        ))}
                     </div>
                 </MenuItem>
             <Link href={"/contact"}>

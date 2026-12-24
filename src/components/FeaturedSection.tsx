@@ -1,21 +1,10 @@
 'use client';
 import Link from 'next/link'
-import courseData from '../data/music_courses.json'
+import { courses } from '@/lib/courses'
 import { BackgroundGradient } from './ui/background-gradient'
 
-interface Course{
-    title: string;
-    description: string;
-    isFeatured: boolean;
-    id: number;
-    slug: string;
-    price: number;
-    instructor: string;
-    image: string;
-}
-
 const FeaturedSection = () => {
-    const featuredCourses = courseData.courses.filter((course : Course) => course.isFeatured)
+    const featuredCourses = courses.filter((course) => course.isFeatured)
   return (
     <div className='py-12 bg-gray-900'> 
         <div>
@@ -32,10 +21,10 @@ const FeaturedSection = () => {
         className='mt-10'
         >
             <div 
-            className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-center p-10'
+            className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-center p-6 sm:p-10'
             >
                 {
-                    featuredCourses && featuredCourses.map((course: Course) => (
+                    featuredCourses && featuredCourses.map((course) => (
                         <BackgroundGradient
                         key={course.id}
                         >

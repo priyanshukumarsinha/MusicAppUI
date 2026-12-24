@@ -15,8 +15,7 @@ const HeroSection = () => {
           Master the art of Music
         </h1>
         <p className="mt-4 font-normal text-base md:text-lg text-neutral-300 max-w-lg mx-auto">
-          Learn from the best musicians in the world and take your music to the
-          next level.
+          Six courses, from your first notes to a finished track.
         </p>
       </div>
       <div className="mt-4">

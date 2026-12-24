@@ -29,7 +29,7 @@ const people = [
   },
 ];
 
-const kk = () => {
+const MeetYourInstructor = () => {
   return (
     <div
     className="relative h-[40rem] overflow-hidden flex items-center justify-center"
@@ -39,11 +39,11 @@ const kk = () => {
         >
             <h2
             className="text-2xl md:text-4xl lg:text-7xl mb-8 font-bold text-white text-center"
-            >Meet Our Instructor</h2>
+            >Meet Our Instructors</h2>
             <p
             className="text-base md:text-lg text-white text-center mb-4"
             >
-                Our instructors are well experienced and have been teaching for a long time.
+                Sample profiles for this design.
             </p>
             <div className="flex flex-row items-center justify-center mb-10 w-full">
                 <AnimatedTooltip items={people} />
@@ -53,4 +53,4 @@ const kk = () => {
   );
 };
 
-export default kk;
+export default MeetYourInstructor;
